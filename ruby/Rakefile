@@ -1,0 +1,57 @@
+# frozen_string_literal: true
+
+require 'rake'
+require 'fileutils'
+
+SCHEMA_FILE = 'data/com.toolstack.Folio.gschema.xml'
+USER_SCHEMA_DIR = File.expand_path('~/.local/share/glib-2.0/schemas')
+
+desc 'Install Ruby dependencies'
+task :deps do
+  sh 'bundle install'
+end
+
+desc 'Install GSettings schema'
+task :install_schema do
+  FileUtils.mkdir_p(USER_SCHEMA_DIR)
+  FileUtils.cp(SCHEMA_FILE, USER_SCHEMA_DIR)
+  sh "glib-compile-schemas #{USER_SCHEMA_DIR}"
+  puts "Schema installed to #{USER_SCHEMA_DIR}"
+end
+
+desc 'Uninstall GSettings schema'
+task :uninstall_schema do
+  schema_path = File.join(USER_SCHEMA_DIR, File.basename(SCHEMA_FILE))
+  if File.exist?(schema_path)
+    FileUtils.rm(schema_path)
+    sh "glib-compile-schemas #{USER_SCHEMA_DIR}"
+    puts "Schema removed from #{USER_SCHEMA_DIR}"
+  else
+    puts "Schema not found at #{schema_path}"
+  end
+end
+
+desc 'Run the application'
+task :run do
+  exec 'ruby', '-I', 'lib', 'bin/folio'
+end
+
+desc 'Run with debugging'
+task :debug do
+  ENV['G_MESSAGES_DEBUG'] = 'all'
+  exec 'ruby', '-I', 'lib', 'bin/folio'
+end
+
+desc 'Setup: install dependencies and schema'
+task setup: %i[deps install_schema] do
+  FileUtils.chmod('+x', 'bin/folio')
+  puts "\nSetup complete! Run with: ./bin/folio or rake run"
+end
+
+desc 'Clean compiled files'
+task :clean do
+  # Remove any .rbc files if using rubinius
+  FileUtils.rm_rf(Dir.glob('**/*.rbc'))
+end
+
+task default: :run

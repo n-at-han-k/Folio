@@ -1,0 +1,14 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+
+# GTK4 and libadwaita bindings
+gem 'gtk4', '~> 4.2'
+gem 'adw', '~> 4.2'
+gem 'gtksource5', '~> 4.2'
+
+# Development dependencies
+group :development do
+  gem 'rubocop', require: false
+  gem 'rubocop-performance', require: false
+end

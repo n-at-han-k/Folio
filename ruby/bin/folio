@@ -1,0 +1,14 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Folio - A beautiful markdown note-taking application
+# Ruby GTK4 port
+
+require_relative '../lib/folio'
+
+# Initialize settings
+Folio.init_settings
+
+# Create and run the application
+app = Folio::Application.new
+app.run(ARGV)

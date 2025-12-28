@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="notebook">
+	<schema id="com.toolstack.Folio" path="/com/toolstack/Folio/">
+    <key name="note-font" type="s">
+      <default>'Sans 10'</default>
+      <summary>Note Font</summary>
+      <description>The font notes will be displayed in</description>
+    </key>
+    <key name="note-font-monospace" type="s">
+      <default>'Monospace 10'</default>
+      <summary>Monospace Font</summary>
+      <description>The font code will be displayed in</description>
+    </key>
+    <key name="note-max-width" type="i">
+      <default>720</default>
+      <summary>Use Fixed Width For Notes</summary>
+      <description>Use a fixed width for the text area of a note</description>
+    </key>
+    <key name="theme-oled" type="b">
+      <default>false</default>
+      <summary>OLED Mode</summary>
+      <description>Makes the dark theme pitch black</description>
+    </key>
+    <key name="toolbar-enabled" type="b">
+      <default>true</default>
+      <summary>Enable Toolbar</summary>
+      <description>Displays the formatting toolbar at the bottom of the note</description>
+    </key>
+    <key name="cheatsheet-enabled" type="b">
+      <default>true</default>
+      <summary>Enable Cheatsheet</summary>
+      <description>Adds a button to the markdown reference sheet on the right of the formatting toolbar</description>
+    </key>
+    <key name="enable-3-pane" type="b">
+      <default>false</default>
+      <summary>3-Pane Layout</summary>
+      <description>Expands the notebook list to include the notebook name</description>
+    </key>
+    <key name="notes-dir" type="s">
+      <default>'~/.var/app/com.toolstack.Folio/data'</default>
+      <summary>Notes Storage Location</summary>
+      <description>Where the notebooks are stored (requires app restart)</description>
+    </key>
+    <key name="trash-dir" type="s">
+      <default>'~/.var/app/com.toolstack.Folio/data'</default>
+      <summary>Trash Storage Location</summary>
+      <description>Where the trash folder is located (requires app restart)</description>
+    </key>
+    <key name="show-line-numbers" type="b">
+      <default>false</default>
+      <summary>Show line numbers</summary>
+      <description>Displays line numbers at the left of the note</description>
+    </key>
+    <key name="show-all-notes" type="b">
+      <default>false</default>
+      <summary>Show all notes</summary>
+      <description>Displays the "All Notes" notebook at the top of the notebook list</description>
+    </key>
+    <key name="enable-autosave" type="b">
+      <default>false</default>
+      <summary>Enable autosave</summary>
+      <description>Automatically saves the current note every 30 seconds if the contents have changed (requires app restart)</description>
+    </key>
+    <key name="disable-hidden-trash" type="b">
+      <default>false</default>
+      <summary>Don't hide the Trash folder</summary>
+      <description>The trash folder is set as a hidden folder by default, this option makes it visible</description>
+    </key>
+    <key name="note-sort-order" type="i">
+      <default>0</default>
+      <summary>Note sort order</summary>
+      <description>The sort order of the note list</description>
+    </key>
+    <key name="notebook-sort-order" type="i">
+      <default>0</default>
+      <summary>Notebook sort order</summary>
+      <description>The sort order of the notebook list</description>
+    </key>
+    <key name="url-detection-level" type="i">
+      <default>0</default>
+      <summary>URL detection level</summary>
+      <description>How aggressive to look for URLs in markdown text</description>
+    </key>
+    <key name="line-spacing" type="s">
+      <default>'1.0'</default>
+      <summary>Line spacing</summary>
+      <description>The line spacing for the note text</description>
+    </key>
+    <key name="long-notebook-names" type="b">
+      <default>false</default>
+      <summary>Allow long notebook names</summary>
+      <description>The notebook column will expand to the width of the longest notebook name</description>
+    </key>
+    <key name="long-note-names" type="b">
+      <default>false</default>
+      <summary>Allow long note names</summary>
+      <description>DEPRECATED: use long-note-names-handling instead</description>
+    </key>
+    <key name="long-note-names-handling" type="i">
+      <default>-1</default>
+      <summary>Long note name handling</summary>
+      <description>Truncate, multi-line, or expand the note list column to the width of longest note name</description>
+    </key>
+  </schema>
+  <enum id="com.toolstack.Folio.ThemeVariantEnum">
+    <value nick="default" value="0"/>
+    <value nick="force-light" value="1"/>
+    <value nick="force-dark" value="2"/>
+    <value nick="prefer-light" value="3"/>
+    <value nick="prefer-dark" value="4"/>
+  </enum>
+  <schema id="com.toolstack.Folio.Theme" path="/com/toolstack/Folio/Theme/">
+    <key name="variant" enum="com.toolstack.Folio.ThemeVariantEnum">
+      <default>'default'</default>
+    </key>
+  </schema>
+  <schema id="com.toolstack.Folio.WindowState" path="/com/toolstack/Folio/WindowState/">
+    <key name="width" type="i">
+      <default>720</default>
+    </key>
+    <key name="height" type="i">
+      <default>512</default>
+    </key>
+    <key name="maximized" type="b">
+      <default>false</default>
+    </key>
+    <key name="text-scale" type="i">
+      <default>100</default>
+    </key>
+    <key name="note" type="s">
+      <default>''</default>
+    </key>
+  </schema>
+</schemalist>
